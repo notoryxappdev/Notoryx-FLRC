@@ -7,7 +7,7 @@ A board is FLRC-capable only when its exact radio IC and RF path support SX128x 
 | Candidate from project planning | Radio family in inspected upstream MeshCore build | FLRC status | Required action |
 |---|---|---|---|
 | RAK3401 | SX1262 | Not native FLRC | Identify a separate SX128x module/board arrangement; verify pinout and simultaneous-radio feasibility |
-| RAK13302 | Not confirmed in this audit | Unknown | Obtain manufacturer datasheet and schematic; confirm exact radio IC and module interface |
+| RAK13302 | SX1262 + SKY66122 booster (902–928 MHz variant documented) | Not native FLRC | Treat as a high-power sub-GHz LoRa module, not an FLRC radio; may be evaluated as the LoRa side of a separate dual-radio design |
 | RAK4631 | SX1262 | Not native FLRC | Do not mark as native FLRC; investigate only as LoRa side of a dual-radio design |
 | Heltec V3 | SX1262 | Not native FLRC | Exact revision and radio must be checked; not native FLRC based on standard target |
 | Heltec V4 | SX1262 | Not native FLRC | Exact revision and radio must be checked; not native FLRC based on standard target |

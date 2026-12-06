@@ -1,0 +1,37 @@
+name: T3-S3 SX1280 Firmware Build
+
+on:
+  push:
+    branches: [main, "development/**"]
+    paths:
+      - "firmware/t3_s3_sx1280/**"
+      - "platformio.ini"
+      - ".github/workflows/firmware-t3-s3.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "firmware/t3_s3_sx1280/**"
+      - "platformio.ini"
+      - ".github/workflows/firmware-t3-s3.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Compile T3-S3 SX1280 firmware
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - name: Install PlatformIO
+        run: python -m pip install --upgrade platformio
+
+      - name: Compile firmware
+        run: pio run -e t3_s3_sx1280

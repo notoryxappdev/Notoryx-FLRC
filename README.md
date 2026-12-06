@@ -23,10 +23,11 @@ This repository is the **development/source repository**. Versioned firmware bin
 - SX128x FLRC profile data types and parameter validation.
 - Supported raw FLRC bit-rate enumeration (260, 325, 520, 650, 1000, and 1300 kbps).
 - Abstract non-blocking radio-driver contract.
+- Bounded diagnostic frame codec for bench testing (not MeshCore wire-compatible).
 - Host-side unit tests for profile and payload-boundary validation.
 - GitHub Actions workflow to build and run CTest.
 
-These components do not access a radio and do not produce flashable firmware. See [host development instructions](docs/DEVELOPMENT.md).
+These components do not access a radio and do not produce flashable firmware. See [host development instructions](docs/DEVELOPMENT.md) and the [diagnostic frame format](docs/DIAGNOSTIC_FRAME_FORMAT.md).
 
 ## Important hardware distinction
 

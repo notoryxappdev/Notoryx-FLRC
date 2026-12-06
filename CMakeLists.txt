@@ -5,6 +5,7 @@ option(NOTORYX_FLRC_BUILD_TESTS "Build NOTORYX FLRC host-side tests" ON)
 
 add_library(notoryx_flrc
     src/flrc_profile.cpp
+    src/diagnostic_frame.cpp
 )
 add_library(notoryx::flrc ALIAS notoryx_flrc)
 
@@ -40,4 +41,18 @@ if(BUILD_TESTING)
     endif()
 
     add_test(NAME flrc_profile_tests COMMAND flrc_profile_tests)
+
+    add_executable(diagnostic_frame_tests
+        tests/diagnostic_frame_tests.cpp
+    )
+    target_link_libraries(diagnostic_frame_tests PRIVATE notoryx::flrc)
+    target_compile_features(diagnostic_frame_tests PRIVATE cxx_std_17)
+
+    if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
+        target_compile_options(diagnostic_frame_tests PRIVATE -Wall -Wextra -Wpedantic)
+    elseif(MSVC)
+        target_compile_options(diagnostic_frame_tests PRIVATE /W4)
+    endif()
+
+    add_test(NAME diagnostic_frame_tests COMMAND diagnostic_frame_tests)
 endif()

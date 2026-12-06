@@ -19,7 +19,7 @@ constexpr uint16_t kBitRateKbps = 650;
 constexpr uint8_t kCodingRate = 3;  // RadioLib: FLRC coding rate 3/4.
 constexpr int8_t kOutputPowerDbm = 0;
 constexpr uint16_t kPreambleBits = 16;
-constexpr uint8_t kSyncWord[4] = {0x2D, 0x01, 0x4B, 0x1D};
+uint8_t kSyncWord[4] = {0x2D, 0x01, 0x4B, 0x1D};
 constexpr size_t kMaxPayloadLength = 127;
 
 SX1280 radio = new Module(kRadioCs, kRadioDio1, kRadioReset, kRadioBusy, SPI);
@@ -28,6 +28,7 @@ volatile bool g_packetReceived = false;
 volatile bool g_packetSent = false;
 uint32_t g_sequence = 0;
 bool g_radioReady = false;
+bool g_transmitting = false;
 
 void onPacketReceived() {
   g_packetReceived = true;
@@ -84,6 +85,7 @@ void handleReceivedPacket() {
 
 void handleTransmitComplete() {
   g_packetSent = false;
+  g_transmitting = false;
   const int16_t state = radio.finishTransmit();
   if (state != RADIOLIB_ERR_NONE) {
     printRadioError("finishTransmit", state);
@@ -94,7 +96,7 @@ void handleTransmitComplete() {
 }
 
 void transmitDiagnosticPacket() {
-  if (!g_radioReady || g_packetSent || g_packetReceived) {
+  if (!g_radioReady || g_transmitting || g_packetSent || g_packetReceived) {
     Serial.println("Radio is not ready for a new transmission.");
     return;
   }
@@ -115,10 +117,12 @@ void transmitDiagnosticPacket() {
       reinterpret_cast<const uint8_t*>(payload), static_cast<size_t>(length));
   if (state != RADIOLIB_ERR_NONE) {
     printRadioError("startTransmit", state);
+    g_transmitting = false;
     startListening();
     return;
   }
 
+  g_transmitting = true;
   Serial.print("TX started: ");
   Serial.println(payload);
 }
@@ -144,7 +148,7 @@ void setup() {
     return;
   }
 
-  state = radio.setSyncWord(const_cast<uint8_t*>(kSyncWord), sizeof(kSyncWord));
+  state = radio.setSyncWord(kSyncWord, sizeof(kSyncWord));
   if (state != RADIOLIB_ERR_NONE) {
     printRadioError("setSyncWord", state);
     return;

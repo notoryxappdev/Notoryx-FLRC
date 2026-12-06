@@ -55,4 +55,18 @@ if(BUILD_TESTING)
     endif()
 
     add_test(NAME diagnostic_frame_tests COMMAND diagnostic_frame_tests)
+
+    add_executable(bounded_queue_tests
+        tests/bounded_queue_tests.cpp
+    )
+    target_link_libraries(bounded_queue_tests PRIVATE notoryx::flrc)
+    target_compile_features(bounded_queue_tests PRIVATE cxx_std_17)
+
+    if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
+        target_compile_options(bounded_queue_tests PRIVATE -Wall -Wextra -Wpedantic)
+    elseif(MSVC)
+        target_compile_options(bounded_queue_tests PRIVATE /W4)
+    endif()
+
+    add_test(NAME bounded_queue_tests COMMAND bounded_queue_tests)
 endif()

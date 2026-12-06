@@ -1,6 +1,6 @@
 # NOTORYX FLRC Development Roadmap
 
-This roadmap is a work plan, not a claim that features exist. Status is based on the repository audit performed during bootstrap.
+This roadmap is a work plan, not a claim that features exist. Status is based on the repository audit and implementation commits.
 
 ## Phase 0 — Project definition and repository foundation
 
@@ -8,18 +8,19 @@ This roadmap is a work plan, not a claim that features exist. Status is based on
 - [x] Record product goals and boundaries.
 - [x] Record initial hardware candidates without claiming support.
 - [x] Create a development branch for bootstrap work.
-- [ ] Confirm exact first-generation FLRC board and radio module.
 - [ ] Confirm upstream MeshCore revision and licensing/integration strategy.
 
 ## Phase 1 — Hardware and protocol feasibility
 
-- [ ] Identify the exact FLRC radio IC (SX1280 or SX1281) on the selected board.
-- [ ] Obtain board schematic, pin map, RF front-end details, antenna requirements, and power limits.
-- [ ] Confirm SPI, BUSY, DIO/IRQ, RESET, RF switch, TCXO, and power-enable wiring.
+- [x] Select a documented first-generation development target: LILYGO T3-S3 SX1280 variant.
+- [x] Record its exact SX1280 SPI, RESET, DIO1, and BUSY pin map.
+- [x] Add a PlatformIO firmware environment and a serial-controlled FLRC diagnostic sketch.
+- [ ] Obtain and physically inspect the exact board revision and radio IC.
+- [ ] Confirm RF front-end details, antenna requirements, and power limits on physical hardware.
 - [ ] Confirm intended 2.4 GHz channel plan and applicable regional rules.
-- [ ] Define a conservative initial FLRC profile and packet-length limits from the radio datasheet.
-- [ ] Build a standalone radio bring-up test: reset, configure, TX, RX, CRC/FEC status, RSSI, and timeout recovery.
-- [ ] Capture repeatable bench results before mesh integration.
+- [ ] Validate the initial FLRC profile against the selected radio and the applicable rules.
+- [ ] Build and flash the diagnostic on a physical board.
+- [ ] Complete bidirectional two-device packet exchange and capture repeatable bench results.
 
 **Exit gate:** At least two verified target devices exchange raw FLRC packets reliably under controlled bench conditions.
 
@@ -28,10 +29,9 @@ This roadmap is a work plan, not a claim that features exist. Status is based on
 - [x] Define a hardware-independent, non-blocking FLRC radio adapter contract.
 - [x] Add FLRC profile validation for supported data rates, coding rates, shaping, frequency sanity, CRC, preamble, and payload limits.
 - [x] Add host-side tests and automated CMake/CTest workflow.
-- [ ] Add a concrete SX1280/SX1281 driver after selecting and verifying a board.
-- [ ] Add a dedicated FLRC radio adapter implementation; do not overload LoRa-specific assumptions.
-- [ ] Implement hardware initialization, state transitions, asynchronous TX/RX, IRQ handling, CRC/FEC reporting, and bounded timeouts.
-- [ ] Implement radio-profile validation and safe defaults.
+- [x] Add a first board-specific RadioLib bring-up application and PlatformIO compile workflow.
+- [ ] Implement and test a production-quality SX1280/SX1281 adapter behind the common radio interface.
+- [ ] Implement hardware initialization, state transitions, asynchronous TX/RX, IRQ handling, CRC/FEC reporting, and bounded timeouts in that adapter.
 - [ ] Add packet-size, queue/backpressure, and airtime accounting.
 - [ ] Add unit tests using a mock radio interface.
 - [ ] Add hardware test procedures and captured test logs.
@@ -92,8 +92,8 @@ This roadmap is a work plan, not a claim that features exist. Status is based on
 
 ## Current blockers
 
-1. A host-side core now exists, but no board firmware or concrete radio driver exists yet.
-2. No exact SX1280/SX1281 target board and verified pinout have been selected.
-3. Upstream MeshCore currently excludes SX128X from its RadioLib build configuration; a direct build target cannot be assumed.
-4. The named candidate boards include existing LoRa designs; their exact radio hardware must be verified individually.
-5. No test equipment results or physical FLRC hardware validation are available in this repository.
+1. No physical SX1280 test board has been inspected or tested.
+2. PlatformIO compile success is not yet established for this target.
+3. No RF measurements, range, throughput, or reliability results exist.
+4. The shared production-quality radio adapter and MeshCore integration remain unimplemented.
+5. Upstream MeshCore's SX128X build exclusions require a separate integration strategy.

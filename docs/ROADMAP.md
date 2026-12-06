@@ -25,8 +25,12 @@ This roadmap is a work plan, not a claim that features exist. Status is based on
 
 ## Phase 2 — Radio transport implementation
 
-- [ ] Add a dedicated FLRC radio adapter; do not overload LoRa-specific assumptions.
-- [ ] Implement initialization, state transitions, asynchronous TX/RX, IRQ handling, CRC/FEC reporting, and bounded timeouts.
+- [x] Define a hardware-independent, non-blocking FLRC radio adapter contract.
+- [x] Add FLRC profile validation for supported data rates, coding rates, shaping, frequency sanity, CRC, preamble, and payload limits.
+- [x] Add host-side tests and automated CMake/CTest workflow.
+- [ ] Add a concrete SX1280/SX1281 driver after selecting and verifying a board.
+- [ ] Add a dedicated FLRC radio adapter implementation; do not overload LoRa-specific assumptions.
+- [ ] Implement hardware initialization, state transitions, asynchronous TX/RX, IRQ handling, CRC/FEC reporting, and bounded timeouts.
 - [ ] Implement radio-profile validation and safe defaults.
 - [ ] Add packet-size, queue/backpressure, and airtime accounting.
 - [ ] Add unit tests using a mock radio interface.
@@ -88,7 +92,7 @@ This roadmap is a work plan, not a claim that features exist. Status is based on
 
 ## Current blockers
 
-1. No firmware source exists in this repository.
+1. A host-side core now exists, but no board firmware or concrete radio driver exists yet.
 2. No exact SX1280/SX1281 target board and verified pinout have been selected.
 3. Upstream MeshCore currently excludes SX128X from its RadioLib build configuration; a direct build target cannot be assumed.
 4. The named candidate boards include existing LoRa designs; their exact radio hardware must be verified individually.

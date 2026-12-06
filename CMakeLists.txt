@@ -1,0 +1,43 @@
+cmake_minimum_required(VERSION 3.16)
+project(notoryx_flrc VERSION 0.1.0 LANGUAGES CXX)
+
+option(NOTORYX_FLRC_BUILD_TESTS "Build NOTORYX FLRC host-side tests" ON)
+
+add_library(notoryx_flrc
+    src/flrc_profile.cpp
+)
+add_library(notoryx::flrc ALIAS notoryx_flrc)
+
+target_include_directories(notoryx_flrc
+    PUBLIC
+        $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
+        $<INSTALL_INTERFACE:include>
+)
+target_compile_features(notoryx_flrc PUBLIC cxx_std_17)
+
+if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
+    target_compile_options(notoryx_flrc PRIVATE -Wall -Wextra -Wpedantic)
+elseif(MSVC)
+    target_compile_options(notoryx_flrc PRIVATE /W4)
+endif()
+
+if(NOTORYX_FLRC_BUILD_TESTS)
+    return()
+endif()
+
+include(CTest)
+if(BUILD_TESTING)
+    add_executable(flrc_profile_tests
+        tests/flrc_profile_tests.cpp
+    )
+    target_link_libraries(flrc_profile_tests PRIVATE notoryx::flrc)
+    target_compile_features(flrc_profile_tests PRIVATE cxx_std_17)
+
+    if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
+        target_compile_options(flrc_profile_tests PRIVATE -Wall -Wextra -Wpedantic)
+    elseif(MSVC)
+        target_compile_options(flrc_profile_tests PRIVATE /W4)
+    endif()
+
+    add_test(NAME flrc_profile_tests COMMAND flrc_profile_tests)
+endif()

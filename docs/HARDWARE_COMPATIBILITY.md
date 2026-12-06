@@ -40,3 +40,10 @@ This matrix describes those upstream firmware configurations; it does not substi
 - **Build supported:** Reproducible firmware build for the exact board revision.
 - **Mesh validated:** Mesh packet and role behavior pass the integration test suite.
 - **Release supported:** Firmware is published with checksums, flashing instructions, and known limitations.
+
+## References
+
+- RAKwireless RAK13302 product documentation: https://docs.rakwireless.com/product-categories/wisblock/rak13302/ — identifies the module as SX1262 plus SKY66122 and specifies sub-GHz LoRa operation.
+- RAKwireless RAK13302 installation guide: https://docs.rakwireless.com/product-categories/wisblock/rak13302/installation-guide/ — describes the module's WisBlock Core, SPI, and power requirements.
+- Upstream MeshCore firmware: https://github.com/meshcore-dev/MeshCore — inspected PlatformIO target definitions and common radio build flags.
+- Semtech SX1280/SX1281 datasheet: https://media.digikey.com/pdf/Data%20Sheets/Semtech%20PDFs/SX1280-81_Rev3.2_Mar2020.pdf — primary reference for FLRC radio capabilities.

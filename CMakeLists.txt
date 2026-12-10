@@ -22,7 +22,7 @@ elseif(MSVC)
     target_compile_options(notoryx_flrc PRIVATE /W4)
 endif()
 
-if(NOTORYX_FLRC_BUILD_TESTS)
+if(NOT NOTORYX_FLRC_BUILD_TESTS)
     return()
 endif()
 

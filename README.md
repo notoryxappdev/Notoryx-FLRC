@@ -24,10 +24,12 @@ This repository is the **development/source repository**. Versioned firmware bin
 - Supported raw FLRC bit-rate enumeration (260, 325, 520, 650, 1000, and 1300 kbps).
 - Abstract non-blocking radio-driver contract.
 - Bounded diagnostic frame codec for bench testing (not MeshCore wire-compatible).
+- Fixed-capacity FIFO queue with explicit full/empty behavior for event-loop packet handoff.
+- Host-only mock radio for testing asynchronous adapter contract behavior.
 - Host-side unit tests for profile and payload-boundary validation.
 - GitHub Actions workflow to build and run CTest.
 
-These components do not access a radio and do not produce flashable firmware. See [host development instructions](docs/DEVELOPMENT.md) and the [diagnostic frame format](docs/DIAGNOSTIC_FRAME_FORMAT.md).
+These components do not access a radio and do not produce flashable firmware. See [host development instructions](docs/DEVELOPMENT.md) the [diagnostic frame format](docs/DIAGNOSTIC_FRAME_FORMAT.md), [bounded queue contract](docs/BOUNDED_QUEUE.md), and [mock radio testing](docs/MOCK_RADIO_TESTING.md).
 
 ## Important hardware distinction
 
